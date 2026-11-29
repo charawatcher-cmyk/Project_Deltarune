@@ -30,6 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.panelContains2 = new System.Windows.Forms.Panel();
+            this.button2 = new System.Windows.Forms.Button();
             this.flowLayoutPanelEvent = new System.Windows.Forms.FlowLayoutPanel();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -97,7 +98,7 @@
             this.labelName = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.button2 = new System.Windows.Forms.Button();
+            this.richTextBox1 = new System.Windows.Forms.RichTextBox();
             this.panelContains2.SuspendLayout();
             this.flowLayoutPanelEvent.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -136,6 +137,7 @@
             // 
             this.panelContains2.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.panelContains2.BackgroundImage = global::RPG_project.Properties.Resources.Background;
+            this.panelContains2.Controls.Add(this.richTextBox1);
             this.panelContains2.Controls.Add(this.button2);
             this.panelContains2.Controls.Add(this.flowLayoutPanelEvent);
             this.panelContains2.Controls.Add(this.progressBarExperience1);
@@ -158,8 +160,19 @@
             this.panelContains2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelContains2.Location = new System.Drawing.Point(0, 0);
             this.panelContains2.Name = "panelContains2";
-            this.panelContains2.Size = new System.Drawing.Size(800, 371);
+            this.panelContains2.Size = new System.Drawing.Size(1100, 400);
             this.panelContains2.TabIndex = 4;
+            // 
+            // button2
+            // 
+            this.button2.Font = new System.Drawing.Font("Ink Free", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.button2.Location = new System.Drawing.Point(8, 11);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(252, 35);
+            this.button2.TabIndex = 35;
+            this.button2.Text = "Наступний хід";
+            this.button2.UseVisualStyleBackColor = true;
+            this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
             // flowLayoutPanelEvent
             // 
@@ -178,9 +191,9 @@
             this.flowLayoutPanelEvent.Controls.Add(this.panel11);
             this.flowLayoutPanelEvent.Dock = System.Windows.Forms.DockStyle.Right;
             this.flowLayoutPanelEvent.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flowLayoutPanelEvent.Location = new System.Drawing.Point(532, 0);
+            this.flowLayoutPanelEvent.Location = new System.Drawing.Point(828, 0);
             this.flowLayoutPanelEvent.Name = "flowLayoutPanelEvent";
-            this.flowLayoutPanelEvent.Size = new System.Drawing.Size(268, 371);
+            this.flowLayoutPanelEvent.Size = new System.Drawing.Size(272, 400);
             this.flowLayoutPanelEvent.TabIndex = 33;
             this.flowLayoutPanelEvent.WrapContents = false;
             // 
@@ -756,7 +769,7 @@
             this.labelWeapon.AutoSize = true;
             this.labelWeapon.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelWeapon.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelWeapon.Location = new System.Drawing.Point(347, 273);
+            this.labelWeapon.Location = new System.Drawing.Point(369, 276);
             this.labelWeapon.Name = "labelWeapon";
             this.labelWeapon.Size = new System.Drawing.Size(78, 29);
             this.labelWeapon.TabIndex = 29;
@@ -767,7 +780,7 @@
             this.labelAgility.AutoSize = true;
             this.labelAgility.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelAgility.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelAgility.Location = new System.Drawing.Point(347, 190);
+            this.labelAgility.Location = new System.Drawing.Point(369, 201);
             this.labelAgility.Name = "labelAgility";
             this.labelAgility.Size = new System.Drawing.Size(126, 29);
             this.labelAgility.TabIndex = 28;
@@ -778,18 +791,18 @@
             this.labelEndurance.AutoSize = true;
             this.labelEndurance.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelEndurance.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelEndurance.Location = new System.Drawing.Point(347, 147);
+            this.labelEndurance.Location = new System.Drawing.Point(369, 154);
             this.labelEndurance.Name = "labelEndurance";
-            this.labelEndurance.Size = new System.Drawing.Size(150, 29);
+            this.labelEndurance.Size = new System.Drawing.Size(159, 29);
             this.labelEndurance.TabIndex = 27;
-            this.labelEndurance.Text = "Витривалість:";
+            this.labelEndurance.Text = "Витривалість: ";
             // 
             // labelArmor
             // 
             this.labelArmor.AutoSize = true;
             this.labelArmor.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelArmor.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelArmor.Location = new System.Drawing.Point(347, 320);
+            this.labelArmor.Location = new System.Drawing.Point(369, 344);
             this.labelArmor.Name = "labelArmor";
             this.labelArmor.Size = new System.Drawing.Size(78, 29);
             this.labelArmor.TabIndex = 26;
@@ -800,7 +813,7 @@
             this.labelIntelligence.AutoSize = true;
             this.labelIntelligence.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelIntelligence.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelIntelligence.Location = new System.Drawing.Point(340, 92);
+            this.labelIntelligence.Location = new System.Drawing.Point(369, 111);
             this.labelIntelligence.Name = "labelIntelligence";
             this.labelIntelligence.Size = new System.Drawing.Size(107, 29);
             this.labelIntelligence.TabIndex = 25;
@@ -811,7 +824,7 @@
             this.labelStrength.AutoSize = true;
             this.labelStrength.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelStrength.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelStrength.Location = new System.Drawing.Point(347, 237);
+            this.labelStrength.Location = new System.Drawing.Point(369, 237);
             this.labelStrength.Name = "labelStrength";
             this.labelStrength.Size = new System.Drawing.Size(71, 29);
             this.labelStrength.TabIndex = 24;
@@ -822,7 +835,7 @@
             this.labelGold.AutoSize = true;
             this.labelGold.Font = new System.Drawing.Font("Comic Sans MS", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelGold.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelGold.Location = new System.Drawing.Point(3, 320);
+            this.labelGold.Location = new System.Drawing.Point(3, 344);
             this.labelGold.Name = "labelGold";
             this.labelGold.Size = new System.Drawing.Size(173, 29);
             this.labelGold.TabIndex = 23;
@@ -886,7 +899,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(367, 52);
+            this.label2.Location = new System.Drawing.Point(349, 62);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(44, 16);
             this.label2.TabIndex = 2;
@@ -903,16 +916,13 @@
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
             // 
-            // button2
+            // richTextBox1
             // 
-            this.button2.Font = new System.Drawing.Font("Ink Free", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.button2.Location = new System.Drawing.Point(8, 11);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(252, 35);
-            this.button2.TabIndex = 35;
-            this.button2.Text = "Наступний хід";
-            this.button2.UseVisualStyleBackColor = true;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.richTextBox1.Location = new System.Drawing.Point(583, 11);
+            this.richTextBox1.Name = "richTextBox1";
+            this.richTextBox1.Size = new System.Drawing.Size(239, 389);
+            this.richTextBox1.TabIndex = 36;
+            this.richTextBox1.Text = "";
             // 
             // HomePage
             // 
@@ -922,7 +932,7 @@
             this.Controls.Add(this.panelContains2);
             this.Controls.Add(this.label1);
             this.Name = "HomePage";
-            this.Size = new System.Drawing.Size(800, 371);
+            this.Size = new System.Drawing.Size(1100, 400);
             this.panelContains2.ResumeLayout(false);
             this.panelContains2.PerformLayout();
             this.flowLayoutPanelEvent.ResumeLayout(false);
@@ -1034,5 +1044,6 @@
         private System.Windows.Forms.Label label33;
         private System.Windows.Forms.PictureBox pictureBox12;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.RichTextBox richTextBox1;
     }
 }

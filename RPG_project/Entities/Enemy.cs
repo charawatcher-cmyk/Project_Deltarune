@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace RPG_project.Entities
 {
@@ -17,8 +18,9 @@ namespace RPG_project.Entities
         protected int _rewardXp = 0;
         protected SpecialAbilities _specialAbility;
         protected Image _enemyImage;
+        protected UnmanagedMemoryStream _music;
 
-        public Enemy(string name, int level, Image enemyImage, SpecialAbilities specialAbility) : base(name, level)
+        public Enemy(string name, int level, Image enemyImage, SpecialAbilities specialAbility, UnmanagedMemoryStream music) : base(name, level)
         {
             _attack = 25 * level;
             _defense = 10 * level;
@@ -28,6 +30,7 @@ namespace RPG_project.Entities
             _rewardXp = 50 * level;
             _specialAbility = specialAbility;
             _enemyImage = enemyImage;
+            _music = music;
         }
 
         public Image GetImage() => _enemyImage;
@@ -54,6 +57,7 @@ namespace RPG_project.Entities
             HP.Increase(healAmount);
             return healAmount;
         }
+        public UnmanagedMemoryStream GetMusic() => _music;
         public SpecialAbilities GetSpecialAbility() => _specialAbility;
         public int GetAttack() => _attack;
         public int getLevel() => _level;

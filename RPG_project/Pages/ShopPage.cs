@@ -31,6 +31,7 @@ namespace RPG_project.Pages
             items = shop.getItems();
 
             Kris = player;
+            labelGold.Text = "Темні долари: " + Kris.getGold();
 
             Label[] nameLabels = { labelName1, labelName2, labelName3, labelName4, labelName5 };
             Label[] statLabels = { labelInformation1, labelInformation2, labelInformation3, labelInformation4, labelInformation5 };
@@ -43,6 +44,7 @@ namespace RPG_project.Pages
                 statLabels[i].Text = "Характеристика: " + items[i].GetValue() + " | Ціна: " + items[i].GetPrice();
                 pictures[i].Image = GetItemImage(items[i].GetName());
             }
+           
         }
         private Image GetItemImage(string name)
         {
@@ -79,6 +81,7 @@ namespace RPG_project.Pages
                 clickedButton.Text = "Куплено";
                 clickedButton.BackColor = Color.LightGreen;
             }
+            labelGold.Text = "Темні долари: " + Kris.getGold();
         }
 
         private void button1_Click(object sender, EventArgs e)

@@ -3,6 +3,7 @@ using RPG_project.GameServices;
 using RPG_project.Utils;
 using System;
 using System.Drawing;
+using System.Media;
 using System.Windows.Forms;
 
 namespace RPG_project.Pages
@@ -12,27 +13,33 @@ namespace RPG_project.Pages
         Player Kris;
         Enemy enemy;
         Form1 mainForm;
-        
+        SoundPlayer battleMusicPlayer;
         public BattlePage(Player player, Form1 form)
         {
             InitializeComponent();
             Kris = player;
             mainForm = form;
             enemy = (new EnemyGenerator()).Create(Kris.getLevel());
+            
 
             pictureBoxEnemy.Image = enemy.GetImage();
             labelNameBattle2.Text = enemy.GetName() + " (LVL " + enemy.getLevel() + ")";
+            if (enemy.GetMusic() != null)
+            {
+                battleMusicPlayer = new SoundPlayer(enemy.GetMusic());
+                battleMusicPlayer.PlayLooping();
+            }
             UpdateBars();
             
-            AddLog("Бій розпочато! Проти вас: " + enemy.GetName() + " (" + enemy.getLevel() + " рівень).");
+            AddLog("Бій розпочато! Проти вас: " + enemy.GetName() + " (" + enemy.getLevel() + " рівень).", Color.Black);
             
             if (enemy.GetSpecialAbility() == SpecialAbilities.None)
             {
-                AddLog("Особливих вмінь у ворога немає.");
+                AddLog("Особливих вмінь у ворога немає.",Color.Black);
             }
             else
             {
-                AddLog("Особливе вміння ворога: " + EnemyGenerator.GetNameSpecialAbilities(enemy.GetSpecialAbility()) + "");
+                AddLog("Особливе вміння ворога: " + EnemyGenerator.GetNameSpecialAbilities(enemy.GetSpecialAbility()) + "", Color.Black);
             }
         }
         private void UpdateBars()
@@ -51,8 +58,9 @@ namespace RPG_project.Pages
             progressBarHPEnemy.Value = enemy.HP.GetCurrent();
             labelHPEnemy.Text = "HP: " + enemy.HP.GetCurrent() + "/" + enemy.HP.GetMax();
         }
-        private void AddLog(string text)
+        private void AddLog(string text,Color textColor)
         {
+            richTextBox1.SelectionColor = textColor;
             richTextBox1.AppendText(text + "\n");
             richTextBox1.ScrollToCaret();
         }
@@ -72,29 +80,36 @@ namespace RPG_project.Pages
                 Kris.MP.Increase(Kris.MP.GetMax());
 
                 MessageBox.Show(" Ви отримали " + rewardGold + " темних доларів та " + rewardExp + " досвіду!", "Ви виграли!:)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (battleMusicPlayer != null) battleMusicPlayer.Stop();
                 mainForm.EndBattle();
                 return;
             }
-
             int abilityChance = CustomRandom.GetRandomNumber(1, 100);
-            if (enemy.GetSpecialAbility() != SpecialAbilities.None && abilityChance <= 50)
+            int chance = 30;
+            if (enemy.HP.GetCurrent() < enemy.HP.GetMax() * 30 / 100)
+            {
+                chance = 60; 
+            }
+            if (enemy.GetSpecialAbility() != SpecialAbilities.None && abilityChance <= chance)
             {
                 if (enemy.GetSpecialAbility() == SpecialAbilities.Healing)
                 {
                     int healed = enemy.Heal();
-                    AddLog(enemy.GetName() + " лікує себе і відновлює собі " + healed + " HP!");
+                    AddLog(enemy.GetName() + " лікує себе і відновлює собі " + healed + " HP!", Color.LightSeaGreen);
+                    int enemyDamage = Kris.TakeDamage(enemy.Attack());
+                    AddLog(enemy.GetName() + " атакує  і наносить вам " + enemyDamage + " урону!", Color.LightSeaGreen);
                 }
                 else if (enemy.GetSpecialAbility() == SpecialAbilities.StrongPunch)
                 {
                     int heavyDamage = Kris.TakeDamage(enemy.PowerStrike());
-                    AddLog(enemy.GetName() + " використовує Сильний удар і наносить " + heavyDamage + " урону!");
+                    AddLog(enemy.GetName() + " використовує Сильний удар і наносить " + heavyDamage + " урону!", Color.LightSeaGreen);
                 }
             }
             else
             {
                
                 int enemyDamage = Kris.TakeDamage(enemy.Attack());
-                AddLog(enemy.GetName() + " атакує  і наносить вам " + enemyDamage + " урону!");
+                AddLog(enemy.GetName() + " атакує  і наносить вам " + enemyDamage + " урону!", Color.LightSeaGreen);
             }
 
             
@@ -106,6 +121,7 @@ namespace RPG_project.Pages
                 MessageBox.Show("Здається, ти дійшов до кінця", "Ви програли!:(", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Kris.HP.Increase(Kris.HP.GetMax());
                 Kris.MP.Increase(Kris.MP.GetMax());
+                if (battleMusicPlayer != null) battleMusicPlayer.Stop();
                 mainForm.EndBattle();
             }
         }
@@ -121,7 +137,7 @@ namespace RPG_project.Pages
                 pictureBoxKris.Image = Properties.Resources.Kris_attack;
                 Kris.MP.Decrease(15);
                 int damage = enemy.TakeDamage(Kris.NormalAttack());
-                AddLog("Ви атакували " + enemy.GetName() + " і нанесли " + damage + " урону!");
+                AddLog("Ви атакували " + enemy.GetName() + " і нанесли " + damage + " урону!", Color.BlueViolet);
                 CheckBattle();
             }
 
@@ -140,7 +156,7 @@ namespace RPG_project.Pages
                 pictureBoxKris.Image = Properties.Resources.Kris_attack;
                 Kris.MP.Decrease(50);
                 int damage = enemy.TakeDamage(Kris.HeavyAttack());
-                AddLog("Ви використали СИЛЬНУ АТАКУ і нанесли " + damage + " урону!");
+                AddLog("Ви використали СИЛЬНУ АТАКУ і нанесли " + damage + " урону!", Color.BlueViolet);
 
                 CheckBattle();
             }
@@ -158,7 +174,7 @@ namespace RPG_project.Pages
                 pictureBoxKris.Image = Properties.Resources.Kris_item;
                 Kris.MP.Decrease(40);
                 Kris.HP.Increase(150);
-                AddLog("Ви вилікували себе на 150 HP!");
+                AddLog("Ви вилікували себе на 150 HP!", Color.BlueViolet);
                 CheckBattle();
             }
         }
@@ -167,7 +183,7 @@ namespace RPG_project.Pages
         {
             pictureBoxKris.Image = Properties.Resources.Kris_guard;
             Kris.MP.Increase(80);
-            AddLog("Ви відпочили і відновили 80 MP.");
+            AddLog("Ви відпочили і відновили 80 MP.", Color.BlueViolet);
 
             CheckBattle();
         }

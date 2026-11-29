@@ -283,4 +283,49 @@
   <data name="Kris_win" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\Kris_battle_victory.gif;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="A_CYBER_WORLD" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\A CYBER WORLD.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Toby_Fox-Rude_Baster" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Toby_Fox-Rude_Baster.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="THE_WORLD_REVOLVING" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\THE WORLD REVOLVING.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Smart_Race." type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Smart Race..wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Rakuichi_Buster" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Rakuichi Buster.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Petal_Dance" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Petal Dance.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Lancer_" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Lancer.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="It's_TV_Time!." type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\It's TV Time!..wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Hammer_of_Justice" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Hammer of Justice.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="From_ Now_On_(Battle 2)" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\From Now On (Battle 2).wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Flower_Man" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Flower Man.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Catswing" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Catswing.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Black_Knife." type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Black Knife..wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Attack_of_the_Killer_Queen" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Attack of the Killer Queen.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Cyber_Battle_(Solo)" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\206637750_456242292_0b9c6135-4c7.wav;System.IO.MemoryStream, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
 </root>

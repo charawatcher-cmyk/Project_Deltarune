@@ -101,6 +101,15 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream A_CYBER_WORLD {
+            get {
+                return ResourceManager.GetStream("A_CYBER_WORLD", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Amber_Card {
@@ -127,6 +136,15 @@ namespace RPG_project.Properties {
             get {
                 object obj = ResourceManager.GetObject("Aqua_Knife", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Attack_of_the_Killer_Queen {
+            get {
+                return ResourceManager.GetStream("Attack_of_the_Killer_Queen", resourceCulture);
             }
         }
         
@@ -161,6 +179,15 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Black_Knife_ {
+            get {
+                return ResourceManager.GetStream("Black_Knife.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Blue_Ribbon {
@@ -191,12 +218,30 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Catswing {
+            get {
+                return ResourceManager.GetStream("Catswing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Chain_Mail {
             get {
                 object obj = ResourceManager.GetObject("Chain_Mail", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Cyber_Battle__Solo_ {
+            get {
+                return ResourceManager.GetStream("Cyber_Battle_(Solo)", resourceCulture);
             }
         }
         
@@ -231,6 +276,15 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Flower_Man {
+            get {
+                return ResourceManager.GetStream("Flower_Man", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Flowery {
@@ -251,6 +305,15 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream From__Now_On__Battle_2_ {
+            get {
+                return ResourceManager.GetStream("From_ Now_On_(Battle 2)", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Gerson_Boom {
@@ -267,6 +330,15 @@ namespace RPG_project.Properties {
             get {
                 object obj = ResourceManager.GetObject("GoldWidow", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Hammer_of_Justice {
+            get {
+                return ResourceManager.GetStream("Hammer_of_Justice", resourceCulture);
             }
         }
         
@@ -297,6 +369,15 @@ namespace RPG_project.Properties {
             get {
                 object obj = ResourceManager.GetObject("images (2)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream It_s_TV_Time__ {
+            get {
+                return ResourceManager.GetStream("It\'s_TV_Time!.", resourceCulture);
             }
         }
         
@@ -411,6 +492,15 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Lancer_ {
+            get {
+                return ResourceManager.GetStream("Lancer_", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Leafling {
@@ -471,12 +561,30 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Petal_Dance {
+            get {
+                return ResourceManager.GetStream("Petal_Dance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Queen {
             get {
                 object obj = ResourceManager.GetObject("Queen", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Rakuichi_Buster {
+            get {
+                return ResourceManager.GetStream("Rakuichi_Buster", resourceCulture);
             }
         }
         
@@ -541,6 +649,15 @@ namespace RPG_project.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Smart_Race_ {
+            get {
+                return ResourceManager.GetStream("Smart_Race.", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap Spike_Band {
@@ -567,6 +684,24 @@ namespace RPG_project.Properties {
             get {
                 object obj = ResourceManager.GetObject("TennaTie", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream THE_WORLD_REVOLVING {
+            get {
+                return ResourceManager.GetStream("THE_WORLD_REVOLVING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.IO.UnmanagedMemoryStream similar to System.IO.MemoryStream.
+        /// </summary>
+        internal static System.IO.UnmanagedMemoryStream Toby_Fox_Rude_Baster {
+            get {
+                return ResourceManager.GetStream("Toby_Fox-Rude_Baster", resourceCulture);
             }
         }
         

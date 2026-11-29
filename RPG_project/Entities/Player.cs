@@ -18,7 +18,7 @@ namespace RPG_project.Entities
 
         public ChangingValue MP;
 
-        protected int _gold = 0;
+        protected int _gold = 10000;
         protected Weapon _weapon = null;
         protected Armor _armor = null;
 

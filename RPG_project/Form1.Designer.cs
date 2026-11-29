@@ -48,9 +48,9 @@
             this.panel1.Controls.Add(this.buttonShop);
             this.panel1.Controls.Add(this.buttonBattle);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panel1.Location = new System.Drawing.Point(0, 371);
+            this.panel1.Location = new System.Drawing.Point(0, 400);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(800, 79);
+            this.panel1.Size = new System.Drawing.Size(1100, 79);
             this.panel1.TabIndex = 0;
             // 
             // buttonCharectar
@@ -58,7 +58,7 @@
             this.buttonCharectar.Font = new System.Drawing.Font("Ink Free", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.buttonCharectar.Location = new System.Drawing.Point(12, 12);
             this.buttonCharectar.Name = "buttonCharectar";
-            this.buttonCharectar.Size = new System.Drawing.Size(149, 55);
+            this.buttonCharectar.Size = new System.Drawing.Size(244, 55);
             this.buttonCharectar.TabIndex = 9;
             this.buttonCharectar.Text = "Персонаж";
             this.buttonCharectar.UseVisualStyleBackColor = true;
@@ -67,9 +67,9 @@
             // buttonExit
             // 
             this.buttonExit.Font = new System.Drawing.Font("Ink Free", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonExit.Location = new System.Drawing.Point(521, 12);
+            this.buttonExit.Location = new System.Drawing.Point(844, 12);
             this.buttonExit.Name = "buttonExit";
-            this.buttonExit.Size = new System.Drawing.Size(149, 55);
+            this.buttonExit.Size = new System.Drawing.Size(244, 55);
             this.buttonExit.TabIndex = 6;
             this.buttonExit.Text = "Вихід";
             this.buttonExit.UseVisualStyleBackColor = true;
@@ -78,9 +78,9 @@
             // buttonShop
             // 
             this.buttonShop.Font = new System.Drawing.Font("Ink Free", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonShop.Location = new System.Drawing.Point(348, 12);
+            this.buttonShop.Location = new System.Drawing.Point(571, 12);
             this.buttonShop.Name = "buttonShop";
-            this.buttonShop.Size = new System.Drawing.Size(149, 55);
+            this.buttonShop.Size = new System.Drawing.Size(244, 55);
             this.buttonShop.TabIndex = 8;
             this.buttonShop.Text = "Магазин";
             this.buttonShop.UseVisualStyleBackColor = true;
@@ -89,9 +89,9 @@
             // buttonBattle
             // 
             this.buttonBattle.Font = new System.Drawing.Font("Ink Free", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.buttonBattle.Location = new System.Drawing.Point(183, 12);
+            this.buttonBattle.Location = new System.Drawing.Point(296, 12);
             this.buttonBattle.Name = "buttonBattle";
-            this.buttonBattle.Size = new System.Drawing.Size(149, 55);
+            this.buttonBattle.Size = new System.Drawing.Size(244, 55);
             this.buttonBattle.TabIndex = 7;
             this.buttonBattle.Text = "Бій";
             this.buttonBattle.UseVisualStyleBackColor = true;
@@ -103,15 +103,15 @@
             this.panelContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelContent.Location = new System.Drawing.Point(0, 0);
             this.panelContent.Name = "panelContent";
-            this.panelContent.Size = new System.Drawing.Size(800, 371);
+            this.panelContent.Size = new System.Drawing.Size(1100, 400);
             this.panelContent.TabIndex = 1;
             // 
             // pictureBox1
             // 
             this.pictureBox1.Image = global::RPG_project.Properties.Resources.deltarune_fontain;
-            this.pictureBox1.Location = new System.Drawing.Point(6, 3);
+            this.pictureBox1.Location = new System.Drawing.Point(6, 0);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(794, 377);
+            this.pictureBox1.Size = new System.Drawing.Size(1094, 425);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -121,7 +121,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(1100, 479);
             this.Controls.Add(this.panelContent);
             this.Controls.Add(this.panel1);
             this.Name = "Form1";

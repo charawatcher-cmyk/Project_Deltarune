@@ -10,6 +10,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Media;
 
 namespace RPG_project
 {
@@ -19,13 +20,15 @@ namespace RPG_project
         HomePage homePage;
         BattlePage battlePage;
         ShopPage shopPage;
-        
+        SoundPlayer bgMusicPlayer = new SoundPlayer(Properties.Resources.A_CYBER_WORLD);
+
         public Form1()
         {
            
             InitializeComponent();
              homePage = new HomePage(Kris,this);
             shopPage = new ShopPage(Kris);
+            bgMusicPlayer.PlayLooping();
         }
 
         private void buttonExit_Click(object sender, EventArgs e)
@@ -47,6 +50,7 @@ namespace RPG_project
 
         private void buttonBattle_Click_1(object sender, EventArgs e)
         {
+            bgMusicPlayer.Stop();
             panel1.Visible = false;
             battlePage = new BattlePage(Kris, this);
             this.panelContent.Controls.Clear();
@@ -59,6 +63,7 @@ namespace RPG_project
 
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
+            bgMusicPlayer.PlayLooping();
         }
 
         private void buttonShop_Click_1(object sender, EventArgs e)
@@ -77,6 +82,7 @@ namespace RPG_project
         }
         public void OpenBattle()
         {
+            bgMusicPlayer.Stop();
             panel1.Visible = false;
             battlePage = new BattlePage(Kris, this);
             this.panelContent.Controls.Clear();
