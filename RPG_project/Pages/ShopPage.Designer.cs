@@ -30,6 +30,7 @@
         {
             this.panelContentShop = new System.Windows.Forms.Panel();
             this.panel7 = new System.Windows.Forms.Panel();
+            this.labelGold = new System.Windows.Forms.Label();
             this.labelShopText = new System.Windows.Forms.Label();
             this.pictureBoxShopImage = new System.Windows.Forms.PictureBox();
             this.flowLayoutPanelShop = new System.Windows.Forms.FlowLayoutPanel();
@@ -60,7 +61,6 @@
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
             this.panel6 = new System.Windows.Forms.Panel();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
-            this.labelGold = new System.Windows.Forms.Label();
             this.panelContentShop.SuspendLayout();
             this.panel7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBoxShopImage)).BeginInit();
@@ -99,6 +99,18 @@
             this.panel7.Name = "panel7";
             this.panel7.Size = new System.Drawing.Size(1100, 197);
             this.panel7.TabIndex = 7;
+            // 
+            // labelGold
+            // 
+            this.labelGold.AutoSize = true;
+            this.labelGold.BackColor = System.Drawing.Color.Black;
+            this.labelGold.Font = new System.Drawing.Font("Ink Free", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.labelGold.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.labelGold.Location = new System.Drawing.Point(825, 165);
+            this.labelGold.Name = "labelGold";
+            this.labelGold.Size = new System.Drawing.Size(259, 29);
+            this.labelGold.TabIndex = 8;
+            this.labelGold.Text = "Темні доллари: 23000";
             // 
             // labelShopText
             // 
@@ -189,7 +201,7 @@
             // 
             // pictureBox1
             // 
-            this.pictureBox1.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.pictureBox1.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.pictureBox1.Location = new System.Drawing.Point(3, 3);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(100, 94);
@@ -246,7 +258,7 @@
             // 
             // pictureBox2
             // 
-            this.pictureBox2.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.pictureBox2.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.pictureBox2.Location = new System.Drawing.Point(3, 3);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(100, 94);
@@ -303,7 +315,7 @@
             // 
             // pictureBox3
             // 
-            this.pictureBox3.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.pictureBox3.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.pictureBox3.Location = new System.Drawing.Point(3, 3);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(100, 94);
@@ -360,7 +372,7 @@
             // 
             // pictureBox4
             // 
-            this.pictureBox4.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.pictureBox4.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.pictureBox4.Location = new System.Drawing.Point(3, 3);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(100, 94);
@@ -417,7 +429,7 @@
             // 
             // pictureBox5
             // 
-            this.pictureBox5.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.pictureBox5.BackColor = System.Drawing.SystemColors.ActiveCaptionText;
             this.pictureBox5.Location = new System.Drawing.Point(3, 3);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(100, 94);
@@ -439,18 +451,6 @@
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(200, 100);
             this.flowLayoutPanel1.TabIndex = 0;
-            // 
-            // labelGold
-            // 
-            this.labelGold.AutoSize = true;
-            this.labelGold.BackColor = System.Drawing.Color.Black;
-            this.labelGold.Font = new System.Drawing.Font("Ink Free", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.labelGold.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelGold.Location = new System.Drawing.Point(825, 165);
-            this.labelGold.Name = "labelGold";
-            this.labelGold.Size = new System.Drawing.Size(259, 29);
-            this.labelGold.TabIndex = 8;
-            this.labelGold.Text = "Темні доллари: 23000";
             // 
             // ShopPage
             // 
