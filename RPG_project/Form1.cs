@@ -28,7 +28,7 @@ namespace RPG_project
             InitializeComponent();
              homePage = new HomePage(Kris,this);
             shopPage = new ShopPage(Kris);
-            bgMusicPlayer.PlayLooping();
+            //bgMusicPlayer.PlayLooping();
         }
 
         private void buttonExit_Click(object sender, EventArgs e)
@@ -63,7 +63,7 @@ namespace RPG_project
 
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
-            bgMusicPlayer.PlayLooping();
+            //bgMusicPlayer.PlayLooping();
         }
 
         private void buttonShop_Click_1(object sender, EventArgs e)

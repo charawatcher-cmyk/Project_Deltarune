@@ -51,6 +51,9 @@
     <Compile Include="Entities\BaseEntity.cs" />
     <Compile Include="Entities\BaseItem.cs" />
     <Compile Include="Entities\Enemy.cs" />
+    <Compile Include="Entities\Events\ChangeCharacteristics.cs" />
+    <Compile Include="Entities\Events\ChangeMoney.cs" />
+    <Compile Include="Entities\Events\Event.cs" />
     <Compile Include="Entities\Player.cs" />
     <Compile Include="Entities\Weapon.cs" />
     <Compile Include="Form1.cs">
@@ -157,5 +160,6 @@
   <ItemGroup>
     <None Include="Resources\monster-soul-undertale.gif" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

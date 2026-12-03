@@ -1,4 +1,5 @@
 ﻿using RPG_project.Entities;
+using RPG_project.Entities.Events;
 using RPG_project.Utils;
 using System;
 using System.Collections.Generic;
@@ -18,13 +19,23 @@ namespace RPG_project.Pages
         Player Kris;
         Form1 mainForm;
 
+        List<Event> _events;
+
         public HomePage(Player player, Form1 form)
         {
             InitializeComponent();
             Kris = player;
             mainForm = form;
+            _events = new List<Event>();
             UpdatePlayerInfo();
             AddLog("Події: ", Color.Black);
+
+            _events.Add(new ChangeMoney("Вигідна пропозиція", "Ви знайшли чек: «ВІТАЮ, [Шановний Клієнт]! ВИ ВИГРАЛИ [Безкоштовні Гроші]!!». Отримано +150 темних доларів!", Color.Gold, true, 150));
+            _events.Add(new ChangeMoney("Хаос: -70 темних долларів", "Повітря закрутилося з диким сміхом: «ХАОС, ХАОС! ТВОЇ МОНЕТИ ТЕПЕР МОЇ!». Ви втратили 70 темних доларів!,Вихор хаос!", Color.Gold, false, -700));
+            _events.Add(new ChangeCharacteristics("Вигідна пропозиція", "Ви знайшли зім'яту інструкцію «Як бити сильніше за [3 Легкі Кроки]». Сила зросла на +2!", Color.DarkSalmon, true, ChangeType.Strength, 2));
+            _events.Add(new ChangeCharacteristics("Темний кристал: +2 Інтелекту", "Ви підібрали уламок темного кристала, крізь який світ виглядає інакше. Інтелект зріс на +2!", Color.MidnightBlue, true, ChangeType.Intelligence, 2));
+            _events.Add(new ChangeCharacteristics("Темні цукерки: +2 Спритності", "Ви знайшли заховану коробку зі свіжими темними цукерками у формі зірочок і з'їли одну. Спритність зросла на +2!", Color.DarkSalmon, true, ChangeType.Agility, 2));
+
         }
         public void UpdatePlayerInfo()
         {
@@ -87,9 +98,13 @@ namespace RPG_project.Pages
         }
         private void RandomEvent()
         {
-            int eventNumber = CustomRandom.GetRandomNumber(1, 10);
+            Event selectedEvent = _events[CustomRandom.GetRandomNumber(0, _events.Count - 1)];
+            AddLog(selectedEvent.GetName(), selectedEvent.GetColor());
+            MessageBox.Show(selectedEvent.GetDescription(), selectedEvent.GetName(), MessageBoxButtons.OK, selectedEvent.IsPositive() ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
 
-            if (eventNumber == 1)
+            //int eventNumber = CustomRandom.GetRandomNumber(1, 10);
+
+            /*if (eventNumber == 1)
             {
                 AddLog("Зелений мох", Color.ForestGreen);
                 Kris.HP.Increase(100);
@@ -151,7 +166,7 @@ namespace RPG_project.Pages
                 Kris.ChangeIntelligence(-1);
                 Kris.MP.Decrease(30);
                 MessageBox.Show("На екран прийшло 999 вікон: «НАТИСНИ ТУТ, ЩОБ СТАТИ [Великим Босом]!!».У вас розболілася голова: -30 MP та -1 до Інтелекту!", "Вірус!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
+            }*/
 
         }
     }

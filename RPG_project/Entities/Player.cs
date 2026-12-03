@@ -103,9 +103,6 @@ namespace RPG_project.Entities
             return this._intelligence;
         }
 
-        
-
-        
         public int getGold()
         {
             return this._gold;

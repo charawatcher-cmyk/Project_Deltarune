@@ -31,8 +31,6 @@ namespace RPG_project.GameServices
             Properties.Resources.Toby_Fox_Rude_Baster,Properties.Resources.From__Now_On__Battle_2_,Properties.Resources.Petal_Dance,
             Properties.Resources.Rakuichi_Buster,Properties.Resources.THE_WORLD_REVOLVING,Properties.Resources.Petal_Dance,
             Properties.Resources.Catswing,Properties.Resources.Smart_Race_,Properties.Resources.Attack_of_the_Killer_Queen
-
-
         };
 
         public static string GetNameSpecialAbilities(SpecialAbilities specialAbilities)
