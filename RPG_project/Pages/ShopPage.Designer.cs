@@ -118,7 +118,7 @@
             this.labelShopText.BackColor = System.Drawing.Color.Black;
             this.labelShopText.Font = new System.Drawing.Font("Ink Free", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelShopText.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.labelShopText.Location = new System.Drawing.Point(433, 6);
+            this.labelShopText.Location = new System.Drawing.Point(501, 0);
             this.labelShopText.Name = "labelShopText";
             this.labelShopText.Size = new System.Drawing.Size(87, 34);
             this.labelShopText.TabIndex = 7;

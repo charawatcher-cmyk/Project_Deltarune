@@ -1,4 +1,5 @@
-﻿using RPG_project.Utils;
+﻿using Newtonsoft.Json;
+using RPG_project.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace RPG_project.Entities
 {
     public abstract class BaseCharacter : BaseEntity
     {
-        protected int _level;
+        [JsonProperty] protected int _level;
         public ChangingValue HP;
 
         public BaseCharacter(string name, int level) : base(name)

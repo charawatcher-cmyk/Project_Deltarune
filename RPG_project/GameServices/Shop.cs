@@ -53,7 +53,7 @@ namespace RPG_project.GameServices
                 {
                     player.AddArmor((Armor)item);
                 }
-                _items.Remove(item);
+               //_items.Remove(item);
                 MessageBox.Show("Ви купили "+  item.GetName() + "!", "Покупка успішна!", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return true;
 

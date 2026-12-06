@@ -35,7 +35,11 @@ namespace RPG_project.Pages
             _events.Add(new ChangeCharacteristics("Вигідна пропозиція", "Ви знайшли зім'яту інструкцію «Як бити сильніше за [3 Легкі Кроки]». Сила зросла на +2!", Color.DarkSalmon, true, ChangeType.Strength, 2));
             _events.Add(new ChangeCharacteristics("Темний кристал: +2 Інтелекту", "Ви підібрали уламок темного кристала, крізь який світ виглядає інакше. Інтелект зріс на +2!", Color.MidnightBlue, true, ChangeType.Intelligence, 2));
             _events.Add(new ChangeCharacteristics("Темні цукерки: +2 Спритності", "Ви знайшли заховану коробку зі свіжими темними цукерками у формі зірочок і з'їли одну. Спритність зросла на +2!", Color.DarkSalmon, true, ChangeType.Agility, 2));
-
+            _events.Add(new ChangeCharacteristics("Зелений мох", "У кутку кімнати ви знайшли дивний зелений мох і з'їли його. Відновлено +100 HP!", Color.ForestGreen, true, ChangeType.HP, 100));
+            _events.Add(new ChangeCharacteristics("Пиріг", "На п'єдесталі лежав теплий  пиріг. Схоже хтось піклується про вас. +50 MP та +1 до Витривалості!", Color.PeachPuff, true, ChangeType.MP, 50, ChangeType.Endurance, 1));
+            _events.Add(new ChangeCharacteristics("Рішучість", "Ви торкнулися дивного жовтого сяйва посеред кімнати. Від думки про те, що колись ви таки розберетеся з усім цим хаосом, ви наповнилися рішучістю! Ви отримали +80 темних доларів та +100 досвіду!", Color.Gold, true, ChangeType.Gold, 80, ChangeType.Exp, 100));
+            _events.Add(new ChangeCharacteristics("Пастка", "Ви наступили на розсипану кольорову крейду та послизнулися! -1 до Спритності та -100 HP!", Color.Crimson, false, ChangeType.Agility, -1, ChangeType.HP, -100));
+            _events.Add(new ChangeCharacteristics("Вірус!", "На екран прийшло 999 вікон: «НАТИСНИ ТУТ, ЩОБ СТАТИ [Великим Босом]!!». У вас розболілася голова: -30 MP та -1 до Інтелекту!", Color.LimeGreen, false, ChangeType.Intelligence, -1, ChangeType.MP, -30));
         }
         public void UpdatePlayerInfo()
         {
@@ -70,35 +74,37 @@ namespace RPG_project.Pages
 
         private void button2_Click(object sender, EventArgs e)
         {
-            int nextTurn = CustomRandom.GetRandomNumber(1, 4);
-            if (nextTurn == 1)
+            int nextTurn = CustomRandom.GetRandomNumber(1, 100);
+            if (nextTurn <= 15)
             {
                 AddLog("І..нічого не сталося.",Color.DarkCyan);
                 MessageBox.Show("Ви пройшлися темним коридором. Нічого не сталося...може спробуєте знову?", "І..нічого", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
-            else if (nextTurn == 2)
+            else if (nextTurn <= 55)
             {
                 RandomEvent();
             }
-            else if (nextTurn == 3)
-            {
-                AddLog("Відвідування магазину.", Color.MediumVioletRed);
-                MessageBox.Show("Ви натрапили на загадкову лавку! Час оновити спорядження.", "Магазин!", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                mainForm.OpenShop();
-            }
-            else if (nextTurn == 4)
+            else if (nextTurn <= 85)
             {
                 AddLog("Бій!", Color.OrangeRed);
                 MessageBox.Show("Dаш шлях перегородила якась тінь! Починається бій!", "Бій!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 mainForm.OpenBattle();
             }
+            else 
+            {
+                AddLog("Відвідування магазину.", Color.MediumVioletRed);
+                MessageBox.Show("Ви натрапили на загадкову лавку! Час оновити спорядження.", "Магазин!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                mainForm.OpenShop();
+            }
+            
 
             UpdatePlayerInfo();
         }
         private void RandomEvent()
         {
             Event selectedEvent = _events[CustomRandom.GetRandomNumber(0, _events.Count - 1)];
+            selectedEvent.Execute(Kris);
             AddLog(selectedEvent.GetName(), selectedEvent.GetColor());
             MessageBox.Show(selectedEvent.GetDescription(), selectedEvent.GetName(), MessageBoxButtons.OK, selectedEvent.IsPositive() ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
 

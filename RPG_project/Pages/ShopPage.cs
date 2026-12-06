@@ -9,6 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static RPG_project.GameServices.ItemImage;
+
 
 namespace RPG_project.Pages
 {
@@ -42,37 +44,36 @@ namespace RPG_project.Pages
             {
                 nameLabels[i].Text = items[i].GetName();
                 statLabels[i].Text = "Характеристика: " + items[i].GetValue() + " | Ціна: " + items[i].GetPrice();
-                pictures[i].Image = GetItemImage(items[i].GetName());
+                pictures[i].Image = ItemImage.GetImage(items[i].GetName());
             }
-           
-        }
-        private Image GetItemImage(string name)
-        {
-            if (name == "Twisted Sword") return Properties.Resources.Twisted_Sword;
-            if (name == "Devilsknife") return Properties.Resources.Devilsknife;
-            if (name == "Auto Axe") return Properties.Resources.Auto_Axe;
-            if (name == "Aqua Knife") return Properties.Resources.Aqua_Knife;
-            if (name == "Winglade") return Properties.Resources.Winglade;
-            if (name == "Freeze Ring") return Properties.Resources.Freeze_Ring;
-            if (name == "Justice Axe") return Properties.Resources.Justice_Axe;
-            if (name == "Bounce Blade") return Properties.Resources.Bounce_Blade;
-            if (name == "Mane Axe") return Properties.Resources.Mane_Axe;
-            if (name == "Mecha Saber") return Properties.Resources.Mecha_Saber;
+        }         
+        //private Image GetItemImage(string name)
+        //{
+        //    if (name == "Twisted Sword") return Properties.Resources.Twisted_Sword;
+        //    if (name == "Devilsknife") return Properties.Resources.Devilsknife;
+        //    if (name == "Auto Axe") return Properties.Resources.Auto_Axe;
+        //    if (name == "Aqua Knife") return Properties.Resources.Aqua_Knife;
+        //    if (name == "Winglade") return Properties.Resources.Winglade;
+        //    if (name == "Freeze Ring") return Properties.Resources.Freeze_Ring;
+        //    if (name == "Justice Axe") return Properties.Resources.Justice_Axe;
+        //    if (name == "Bounce Blade") return Properties.Resources.Bounce_Blade;
+        //    if (name == "Mane Axe") return Properties.Resources.Mane_Axe;
+        //    if (name == "Mecha Saber") return Properties.Resources.Mecha_Saber;
 
             
-            if (name == "Shadow Mantle") return Properties.Resources.Shadow_Mantle;
-            if (name == "TennaTie") return Properties.Resources.TennaTie;
-            if (name == "GoldWidow") return Properties.Resources.GoldWidow;
-            if (name == "Seth Specs") return Properties.Resources.Seth_Specs;
-            if (name == "LodeStone") return Properties.Resources.LodeStone;
-            if (name == "Royal Pin") return Properties.Resources.Royal_Pin;
-            if (name == "Spike Band") return Properties.Resources.Spike_Band;
-            if (name == "Blue Ribbon") return Properties.Resources.Blue_Ribbon;
-            if (name == "Chain Mail") return Properties.Resources.Chain_Mail;
-            if (name == "Amber Card") return Properties.Resources.Amber_Card;
-            if (name=="Deal Maker")return Properties.Resources.Deal_Maker;
-            return null;
-        }
+        //    if (name == "Shadow Mantle") return Properties.Resources.Shadow_Mantle;
+        //    if (name == "TennaTie") return Properties.Resources.TennaTie;
+        //    if (name == "GoldWidow") return Properties.Resources.GoldWidow;
+        //    if (name == "Seth Specs") return Properties.Resources.Seth_Specs;
+        //    if (name == "LodeStone") return Properties.Resources.LodeStone;
+        //    if (name == "Royal Pin") return Properties.Resources.Royal_Pin;
+        //    if (name == "Spike Band") return Properties.Resources.Spike_Band;
+        //    if (name == "Blue Ribbon") return Properties.Resources.Blue_Ribbon;
+        //    if (name == "Chain Mail") return Properties.Resources.Chain_Mail;
+        //    if (name == "Amber Card") return Properties.Resources.Amber_Card;
+        //    if (name=="Deal Maker")return Properties.Resources.Deal_Maker;
+        //    return null;
+        //}
         private void BuyItem(Button clickedButton, int itemIndex)
         {
             if (shop.Buy(Kris, items[itemIndex]) == true)

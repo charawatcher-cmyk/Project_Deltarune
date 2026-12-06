@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,9 +9,9 @@ namespace RPG_project.Utils
 {
     public class ChangingValue
     {
-        private int _min;
-        private int _max;
-        private int _current;
+        [JsonProperty] private int _min;
+        [JsonProperty] private int _max;
+        [JsonProperty] private int _current;
 
         public ChangingValue(int max, int min = 0)
         {

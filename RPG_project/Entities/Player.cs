@@ -1,4 +1,5 @@
-﻿using RPG_project.Utils;
+﻿using Newtonsoft.Json;
+using RPG_project.Utils;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,18 +10,20 @@ namespace RPG_project.Entities
 {
     public class Player : BaseCharacter
     {
-        protected int _levelCup = 1000;
-        protected int _expirience = 0;
-        protected int _strength = 0;
-        protected int _endurance = 0;
-        protected int _agility = 0;
-        protected int _intelligence = 0;
+        [JsonProperty] protected int _levelCup = 1000;
+        [JsonProperty] protected int _expirience = 0;
+        [JsonProperty] protected int _strength = 0;
+        [JsonProperty] protected int _endurance = 0;
+        [JsonProperty] protected int _agility = 0;
+        [JsonProperty] protected int _intelligence = 0;
+        [JsonProperty] protected List<Weapon> _weaponsInventory = new List<Weapon>();
+        [JsonProperty] protected List<Armor> _armorsInventory = new List<Armor>();
 
         public ChangingValue MP;
 
-        protected int _gold = 10000;
-        protected Weapon _weapon = null;
-        protected Armor _armor = null;
+        [JsonProperty] protected int _gold = 10000;
+        [JsonProperty] protected Weapon _weapon = null;
+        [JsonProperty] protected Armor _armor = null;
 
         public Player(string name) : base(name, 1)
         {
@@ -36,12 +39,36 @@ namespace RPG_project.Entities
 
         public void AddWeapon(Weapon weapon)
         {
-            this._weapon = weapon;
+            if (_weaponsInventory == null) _weaponsInventory = new List<Weapon>();
+            _weaponsInventory.Add(weapon);
+            if (_weapon == null) _weapon = weapon;
         }
         public void AddArmor(Armor armor)  
         {
+            if (_armorsInventory == null) _armorsInventory = new List<Armor>();
+            _armorsInventory.Add(armor);
+            if (_armor == null) _armor = armor;
+        }
+
+        public void EquipWeapon(Weapon weapon)
+        {
+            this._weapon = weapon;
+        }
+
+        public void EquipArmor(Armor armor)
+        {
             this._armor = armor;
         }
+        public void UnequipWeapon()
+        {
+            _weapon = null;
+        }
+
+        public void UnequipArmor()
+        {
+            _armor = null;
+        }
+
         public bool SpendGold(int amount)
         {
             if (_gold >= amount)
@@ -116,6 +143,9 @@ namespace RPG_project.Entities
         {
             return this._armor;
         }
+        public List<Weapon> GetWeaponsInventory() => _weaponsInventory;
+        public List<Armor> GetArmorsInventory() => _armorsInventory;
+
         public int TakeDamage(int enemyAttack)
         {
             int defence = 0;
@@ -188,6 +218,7 @@ namespace RPG_project.Entities
             if (_intelligence < 1) _intelligence = 1;
             MP.ChangeMax(_intelligence * 100);
         }
+
     }   
 
 }

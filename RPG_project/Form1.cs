@@ -1,4 +1,5 @@
 ﻿using RPG_project.Entities;
+using RPG_project.GameServices;
 using RPG_project.Pages;
 using System;
 using System.Collections.Generic;
@@ -16,21 +17,44 @@ namespace RPG_project
 {
     public partial class Form1 : Form
     {
+        [DllImport("winmm.dll")]
+        public static extern int waveOutSetVolume(IntPtr hwo, uint dwVolume);
         Player Kris = new Player("Kris Dreemur");
         HomePage homePage;
         BattlePage battlePage;
         ShopPage shopPage;
+        InventoryPage inventoryPage;
         SoundPlayer bgMusicPlayer = new SoundPlayer(Properties.Resources.A_CYBER_WORLD);
 
         public Form1()
         {
            
             InitializeComponent();
-             homePage = new HomePage(Kris,this);
+            if (SaveLoadService.CheckSave())
+            {
+                DialogResult result = MessageBox.Show(" Бажаєте завантажити свій попередній прогрес?Як що ні ви почнете спочатку.", "Завантаження", MessageBoxButtons.YesNo,MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    Kris = SaveLoadService.Load();
+                }
+                else
+                {
+                    Kris = new Player("Kris Dreemur");
+                }
+            }
+            SetVolume(10);
+            homePage = new HomePage(Kris,this);
             shopPage = new ShopPage(Kris);
-            //bgMusicPlayer.PlayLooping();
+            bgMusicPlayer.PlayLooping();
         }
 
+        public void SetVolume(int percent)
+        {
+            int newVolume = ((ushort.MaxValue / 100) * percent);
+            uint volumeAll = (((uint)newVolume & 0x0000ffff) | ((uint)newVolume << 16));
+            waveOutSetVolume(IntPtr.Zero, volumeAll);
+        }
         private void buttonExit_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show("Ви точно хочете вийти з гри?","Вихід", MessageBoxButtons.OKCancel,MessageBoxIcon.Question);
@@ -63,7 +87,7 @@ namespace RPG_project
 
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(homePage);
-            //bgMusicPlayer.PlayLooping();
+            bgMusicPlayer.PlayLooping();
         }
 
         private void buttonShop_Click_1(object sender, EventArgs e)
@@ -87,6 +111,20 @@ namespace RPG_project
             battlePage = new BattlePage(Kris, this);
             this.panelContent.Controls.Clear();
             this.panelContent.Controls.Add(battlePage);
+        }
+
+        private void Save_Click(object sender, EventArgs e)
+        {
+            SaveLoadService.Save(Kris);
+            MessageBox.Show("Прогрес успішно збережено!", "Збереження", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void Inventory_Click(object sender, EventArgs e)
+        {
+            inventoryPage = new InventoryPage(Kris);
+            this.panelContent.Controls.Clear();
+            inventoryPage.Dock = DockStyle.Fill;
+            this.panelContent.Controls.Add(inventoryPage);
         }
     }
 }

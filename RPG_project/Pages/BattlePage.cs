@@ -14,6 +14,7 @@ namespace RPG_project.Pages
         Enemy enemy;
         Form1 mainForm;
         SoundPlayer battleMusicPlayer;
+        int strongAttackCount = 0;
         public BattlePage(Player player, Form1 form)
         {
             InitializeComponent();
@@ -134,6 +135,8 @@ namespace RPG_project.Pages
             }
             else
             {
+                strongAttackCount = 0;
+                buttonStrongAttack.Enabled = true;
                 pictureBoxKris.Image = Properties.Resources.Kris_attack;
                 Kris.MP.Decrease(15);
                 int damage = enemy.TakeDamage(Kris.NormalAttack());
@@ -158,8 +161,16 @@ namespace RPG_project.Pages
                 int damage = enemy.TakeDamage(Kris.HeavyAttack());
                 AddLog("Ви використали СИЛЬНУ АТАКУ і нанесли " + damage + " урону!", Color.BlueViolet);
 
-                CheckBattle();
+                
             }
+            strongAttackCount++;
+            if (strongAttackCount >= 3)
+            {
+                buttonStrongAttack.Enabled = false; 
+                AddLog("Схоже ви втомилися! Зробіть інший хід, щоб знову застосувати сильну атаку.", Color.Gray);
+            }
+            CheckBattle();
+
         }
 
         private void buttonHeal_Click(object sender, EventArgs e)
@@ -171,6 +182,8 @@ namespace RPG_project.Pages
             }
             else
             {
+                strongAttackCount = 0;
+                buttonStrongAttack.Enabled = true;
                 pictureBoxKris.Image = Properties.Resources.Kris_item;
                 Kris.MP.Decrease(40);
                 Kris.HP.Increase(150);
@@ -181,6 +194,8 @@ namespace RPG_project.Pages
 
         private void buttonRest_Click(object sender, EventArgs e)
         {
+            strongAttackCount = 0;
+            buttonStrongAttack.Enabled = true;
             pictureBoxKris.Image = Properties.Resources.Kris_guard;
             Kris.MP.Increase(80);
             AddLog("Ви відпочили і відновили 80 MP.", Color.BlueViolet);

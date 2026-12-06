@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,7 +11,7 @@ namespace RPG_project.Entities
     {
         public readonly int Id;
         private static int _nextId = 1;
-        protected string _name;
+        [JsonProperty] protected string _name;
 
         public BaseEntity(string name)
         {
