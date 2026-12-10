@@ -9,9 +9,15 @@ namespace RPG_project.Entities
 {
     public abstract class BaseEntity
     {
-        public readonly int Id;
+        [JsonProperty] public readonly int Id;
         private static int _nextId = 1;
         [JsonProperty] protected string _name;
+
+        [JsonConstructor]
+        protected BaseEntity()
+        {
+
+        }
 
         public BaseEntity(string name)
         {

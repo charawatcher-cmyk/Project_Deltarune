@@ -28,25 +28,11 @@ namespace RPG_project
 
         public Form1()
         {
-           
             InitializeComponent();
-            if (SaveLoadService.CheckSave())
-            {
-                DialogResult result = MessageBox.Show(" Бажаєте завантажити свій попередній прогрес?Як що ні ви почнете спочатку.", "Завантаження", MessageBoxButtons.YesNo,MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
-                {
-                    Kris = SaveLoadService.Load();
-                }
-                else
-                {
-                    Kris = new Player("Kris Dreemur");
-                }
-            }
-            SetVolume(10);
-            homePage = new HomePage(Kris,this);
-            shopPage = new ShopPage(Kris);
+            
+            SetVolume(5);
             bgMusicPlayer.PlayLooping();
+            this.buttonBattle.Enabled = false;
         }
 
         public void SetVolume(int percent)
@@ -125,6 +111,28 @@ namespace RPG_project
             this.panelContent.Controls.Clear();
             inventoryPage.Dock = DockStyle.Fill;
             this.panelContent.Controls.Add(inventoryPage);
+        }
+
+        private void Form1_Shown(object sender, EventArgs e)
+        {
+            if (SaveLoadService.CheckSave())
+            {
+                DialogResult result = MessageBox.Show(" Бажаєте завантажити свій попередній прогрес? Як що ні ви почнете спочатку.", "Завантаження", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    Kris = SaveLoadService.Load();
+                }
+                else
+                {
+                    Kris = new Player("Kris Dreemur");
+                }
+            }
+
+            homePage = new HomePage(Kris, this);
+            shopPage = new ShopPage(Kris);
+
+            this.buttonBattle.Enabled = true;
         }
     }
 }

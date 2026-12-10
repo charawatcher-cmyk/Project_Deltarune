@@ -31,7 +31,7 @@ namespace RPG_project.Pages
             for (int i = 0; i < weapons.Count; i++)
             {
                 Weapon weapon = weapons[i];
-                bool isEquipped = (Kris.getWeapon() == weapon);
+                bool isEquipped = (Kris.getWeapon().Id == weapon.Id);
 
                 Panel card = CreateItemCard(
                     weapon.GetName(),
@@ -54,7 +54,7 @@ namespace RPG_project.Pages
             for (int i = 0; i < armors.Count; i++)
             {
                 Armor armor = armors[i];
-                bool isEquipped = (Kris.getArmor() == armor);
+                bool isEquipped = (Kris.getArmor().Id == armor.Id);
 
                 Panel card = CreateItemCard(
                     armor.GetName(),

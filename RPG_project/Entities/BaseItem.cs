@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,8 +9,14 @@ namespace RPG_project.Entities
 {
     public abstract class BaseItem : BaseEntity
     {
-        protected int _price;
-        protected int _value;
+        [JsonProperty] protected int _price;
+        [JsonProperty] protected int _value;
+
+        [JsonConstructor]
+        private BaseItem() : base()
+        {
+
+        }
 
         public BaseItem(string name, int price, int value) : base(name)
         {
